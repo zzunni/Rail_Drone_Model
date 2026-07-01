@@ -1,0 +1,15 @@
+ultralytics
+opencv-python
+numpy
+scipy
+scikit-image
+matplotlib
+pandas
+tqdm
+pyyaml
+filterpy
+albumentations
+roboflow
+supervision
+pycocotools
+pytest

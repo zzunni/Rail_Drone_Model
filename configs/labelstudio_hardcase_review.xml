@@ -1,0 +1,74 @@
+<View>
+  <Header value="LATRack Curated Hard-Case Review"/>
+  <View style="display: flex; gap: 16px; align-items: flex-start;">
+    <View style="width: 58%;">
+      <Header value="Original image - annotate here"/>
+      <Image name="image" value="$image" zoom="true"/>
+      <PolygonLabels name="ego_track" toName="image" strokeWidth="3" pointSize="small" opacity="0.35">
+        <Label value="ego_corridor" background="#19A974"/>
+      </PolygonLabels>
+    </View>
+    <View style="width: 42%;">
+      <Header value="Prediction overlay - reference only"/>
+      <Image name="overlay" value="$overlay" zoom="true"/>
+    </View>
+  </View>
+
+  <Header value="Review status"/>
+  <Choices name="review_status" toName="image" choice="single" showInline="true" required="true">
+    <Choice value="ok"/>
+    <Choice value="hard_case"/>
+    <Choice value="uncertain"/>
+  </Choices>
+
+  <Header value="Scene tags"/>
+  <Choices name="scene_tags" toName="image" choice="multiple" showInline="true">
+    <Choice value="single_track"/>
+    <Choice value="parallel_tracks"/>
+    <Choice value="station_platform"/>
+    <Choice value="switch_turnout"/>
+    <Choice value="crossing"/>
+    <Choice value="tight_curve"/>
+    <Choice value="s_curve"/>
+    <Choice value="bridge"/>
+    <Choice value="tunnel_or_shadow"/>
+    <Choice value="low_light"/>
+    <Choice value="fog_or_rain"/>
+    <Choice value="occlusion"/>
+    <Choice value="urban_background"/>
+    <Choice value="vegetation_background"/>
+    <Choice value="unknown_scene"/>
+  </Choices>
+
+  <Header value="Failure tags"/>
+  <Choices name="failure_tags" toName="image" choice="multiple" showInline="true">
+    <Choice value="mask_missing"/>
+    <Choice value="mask_fragmented"/>
+    <Choice value="mask_oversegmented"/>
+    <Choice value="wrong_track_selected"/>
+    <Choice value="between_tracks_centerline"/>
+    <Choice value="component_ambiguous"/>
+    <Choice value="geometry_implausible"/>
+    <Choice value="centerline_zigzag"/>
+    <Choice value="high_lateral_jump"/>
+    <Choice value="centerline_off_center"/>
+    <Choice value="track_switch"/>
+    <Choice value="candidate_missing"/>
+    <Choice value="platform_confusion"/>
+    <Choice value="branch_confusion"/>
+    <Choice value="low_light_failure"/>
+    <Choice value="prediction_noise"/>
+    <Choice value="visualization_only"/>
+    <Choice value="unknown_failure"/>
+  </Choices>
+
+  <Header value="Severity"/>
+  <Choices name="severity" toName="image" choice="single" showInline="true">
+    <Choice value="0"/>
+    <Choice value="1"/>
+    <Choice value="2"/>
+    <Choice value="3"/>
+  </Choices>
+
+  <TextArea name="notes" toName="image" rows="4" placeholder="Notes"/>
+</View>
